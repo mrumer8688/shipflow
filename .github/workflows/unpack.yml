@@ -1,0 +1,23 @@
+name: Unpack ShipFlow update
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack update zips and clean stale assets
+        run: |
+          unzip -o shipflow-update-1.zip -d .
+          unzip -o shipflow-update-2.zip -d .
+          unzip -o shipflow-update-3.zip -d .
+          unzip -o shipflow-update-4.zip -d .
+          rm -f shipflow-update-1.zip shipflow-update-2.zip shipflow-update-3.zip shipflow-update-4.zip
+          rm -f assets/about-cta-terminal.jpg assets/about-hero-worker.jpg assets/article-hero.jpg assets/blog-cta.jpg assets/blog-hero.jpg assets/earth-clouds.jpg assets/earth-day.jpg assets/earth-normal.jpg assets/earth-specular.jpg assets/hero-poster.jpg assets/pricing-cta.jpg assets/sc-hero.jpg assets/sea-hero.jpg assets/service-air.jpg assets/service-road.jpg assets/service-sea.jpg assets/service-warehouse.jpg assets/sol-hero.jpg assets/three.min.js assets/trk-cta.jpg assets/wh-hero.jpg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update ShipFlow website"
+          git push
