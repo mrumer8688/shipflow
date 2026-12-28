@@ -3026,6 +3026,85 @@
     .np-pop a{grid-template-columns:96px 1fr}
   }
 
+  /* ===== 2026-12-28 visual fix: background image clearly visible,
+     heading proportionate (Umer's screenshot feedback) =====
+     Overlay is now only a left-side gradient for text readability;
+     the right half of every hero / CTA image shows at full colour. */
+  .hero{max-width:min(600px,92vw)}
+  .hero::before{background:radial-gradient(72% 68% at 34% 46%,rgba(3,16,34,.26) 0%,rgba(3,16,34,.12) 52%,rgba(3,16,34,0) 78%)}
+  .hero h1{font-size:clamp(2.6rem,5.6vw,5rem)}
+  .hero-poster{filter:saturate(1.02) contrast(1.02) brightness(1.02)}
+
+  .sea-hero img.bg{filter:saturate(1.06) contrast(1.03) brightness(1.04)}
+  .sea-hero::before,.hero-about::before,.hero-contact::before{background:
+      linear-gradient(90deg,rgba(4,17,33,.9) 0%,rgba(4,17,33,.74) 30%,rgba(4,17,33,.3) 52%,rgba(4,17,33,0) 72%),
+      linear-gradient(180deg,rgba(4,17,33,.56) 0%,rgba(4,17,33,0) 24%,rgba(4,17,33,0) 66%,rgba(5,20,38,.86) 100%)}
+  .sea-hero h1{font-size:clamp(3.3rem,6vw,6rem);max-width:620px;
+    filter:drop-shadow(0 4px 22px rgba(2,12,26,.55))}
+  .hero-long h1,.hero-supply h1,.hero-tracking h1,.hero-quote h1{
+    font-size:clamp(2.9rem,5.4vw,5.4rem);max-width:700px}
+  .hero-about h1{font-size:clamp(2.7rem,4.4vw,4.4rem)}
+  .hero-contact h1{font-size:clamp(3rem,5vw,5rem)}
+  .sea-tagline{font-size:clamp(1.25rem,1.8vw,1.6rem)}
+  .hero-road img.bg{object-position:78% 55%}
+  .hero-sol img.bg{object-position:72% 45%}
+  .hero-supply img.bg{object-position:70% 45%}
+  .hero-cold img.bg{object-position:68% 45%}
+  .hero-ecom img.bg{object-position:72% 50%}
+  .hero-quote img.bg{object-position:78% 38%}
+  .hero-about img.bg{object-position:72% 45%}
+  .np-hero-short img.bg{object-position:70% 45%}
+
+  .cta-banner img.bg,.sea-cta-banner img.bg{
+    filter:saturate(1.07) contrast(1.03) brightness(1.05);object-position:74% 44%}
+  .cta-banner::before,.sea-cta-banner::before,.ac-cta-about::before{
+    background:linear-gradient(90deg,rgba(4,17,33,.92) 0%,rgba(4,17,33,.78) 34%,rgba(4,17,33,.32) 58%,rgba(4,17,33,.05) 78%)}
+  .cta-shift::before,.ac-cta-contact::before{
+    background:linear-gradient(270deg,rgba(4,17,33,.92) 0%,rgba(4,17,33,.78) 34%,rgba(4,17,33,.32) 58%,rgba(4,17,33,.05) 78%)}
+  .cta-air img.bg{object-position:30% 45%}
+  .cta-road img.bg{object-position:18% 50%}
+  .cta-wh img.bg{object-position:22% 42%}
+  .ac-cta-contact img.bg{object-position:20% 42%}
+  .ac-cta-about img.bg{object-position:72% 50%}
+  .cta-inner,.sea-cta-inner{min-height:340px}
+  .cta-inner h2{font-size:clamp(2.1rem,3.2vw,3.2rem);max-width:560px;
+    text-shadow:0 3px 20px rgba(2,12,26,.8)}
+  .sea-cta-inner h2{font-size:clamp(1.9rem,2.9vw,2.9rem);max-width:560px;
+    text-shadow:0 3px 20px rgba(2,12,26,.8)}
+  .cta-inner p,.sea-cta-inner p{max-width:480px;text-shadow:0 2px 14px rgba(2,12,26,.85)}
+  .sea-globe{width:104px;height:104px}
+  .cta-project img.bg{object-position:70% 55%}
+  .hero-contact img.bg{object-position:86% 40%}
+
+  #sustainability .bg{filter:saturate(1.06) contrast(1.03) brightness(1.04)}
+  #sustainability::before{background:
+      linear-gradient(90deg,rgba(4,17,33,.9) 0%,rgba(4,17,33,.72) 32%,rgba(4,17,33,.26) 56%,rgba(4,17,33,0) 76%),
+      linear-gradient(0deg,rgba(4,15,29,.6) 0%,rgba(4,15,29,0) 42%)}
+  .sus-left h2{font-size:clamp(2.6rem,4.2vw,4.2rem)}
+  .sec-photo img{filter:saturate(1.06) contrast(1.03) brightness(1.04)}
+
+  /* Earth demo: smaller, proportionate labels */
+  .globe-label.track-pin{font-size:.74rem;padding:.42rem .8rem}
+  .globe-label.track-pin small{font-size:.56rem}
+  .globe-hint{font-size:.68rem;padding:.44rem .8rem}
+  .track-marker{width:40px;height:40px;margin:-20px 0 0 -20px}
+
+  @media (max-width:860px){
+    .sea-hero h1{font-size:clamp(2.8rem,13vw,4.2rem)}
+    .hero-long h1,.hero-supply h1,.hero-tracking h1,.hero-quote h1{font-size:clamp(2.4rem,11vw,3.6rem)}
+    .hero-about h1{font-size:clamp(2.2rem,10.5vw,3rem)}
+    .hero-contact h1{font-size:clamp(2.6rem,12vw,3.8rem)}
+    .sea-hero::before,.hero-about::before,.hero-contact::before{background:
+      linear-gradient(90deg,rgba(4,17,33,.88) 0%,rgba(4,17,33,.62) 52%,rgba(4,17,33,.18) 100%),
+      linear-gradient(180deg,rgba(4,17,33,.66) 0%,rgba(4,17,33,0) 30%,rgba(4,17,33,0) 60%,rgba(5,20,38,.92) 100%)}
+    .cta-banner::before,.sea-cta-banner::before,.cta-shift::before,
+    .ac-cta-about::before,.ac-cta-contact::before{background:
+      linear-gradient(180deg,rgba(4,17,33,.9) 0%,rgba(4,17,33,.66) 48%,rgba(4,17,33,.28) 100%)}
+    .cta-inner,.sea-cta-inner{min-height:380px}
+    .cta-inner h2{font-size:clamp(1.9rem,8.5vw,2.6rem)}
+    .sea-cta-inner h2{font-size:clamp(1.8rem,8vw,2.4rem)}
+    .globe-label.track-pin{font-size:.68rem;padding:.38rem .68rem}
+  }
 </style>
 </head>
 <body>
@@ -3455,7 +3534,7 @@ document.addEventListener('click',function(e){
           <div class="stat"><div class="num"><span data-count="99" data-delay="660">99</span><em>%</em></div><div class="lbl">On-Time Delivery</div></div>
         </div>
       </div>
-    <a class="sec-photo reveal" href="#solutions"><img loading="lazy" src="assets/network-port.jpg" alt="Busy container harbour with tugboat and city skyline" decoding="async" width="1600" height="900"><span class="cap"><span class="go"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>120+ countries, one connected network</span></a>
+    <a class="sec-photo reveal" href="#solutions"><img loading="lazy" src="assets/network-port.jpg" alt="Container ship sailing past a city skyline under a bright blue sky" decoding="async" width="1920" height="1080"><span class="cap"><span class="go"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>120+ countries, one connected network</span></a>
     </div>
   </section>
 
@@ -3599,7 +3678,7 @@ document.addEventListener('click',function(e){
           <p class="hiw-error" id="track-demo-error" role="alert"></p>
           <div class="track-route">
             <div class="globe-stage" id="tracking-globe" role="img" aria-label="Realistic Earth globe centred on Pakistan and the UAE, showing the demo shipment route from Karachi, Pakistan to Dubai, UAE. Drag to rotate slightly.">
-              <img loading="lazy" class="globe-fallback" src="assets/earth-day.jpg" alt="" decoding="async" width="1600" height="800">
+              <img loading="lazy" class="globe-fallback" src="assets/earth-day.jpg" alt="" decoding="async" width="2048" height="1024">
               <span class="globe-loading">Loading Earth</span>
               <span class="globe-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12H3m0 0 3-3M3 12l3 3M16 12h5m0 0-3-3m3 3-3 3"/></svg>Drag to rotate</span>
             </div>
@@ -3755,7 +3834,7 @@ document.addEventListener('click',function(e){
   <section id="cta" aria-labelledby="cta-title">
     <div class="section-inner">
       <div class="cta-banner reveal">
-        <img loading="lazy" class="bg" src="assets/home-cta-port.jpg" alt="" decoding="async" width="1600" height="899">
+        <img loading="lazy" class="bg" src="assets/home-cta-port.jpg" alt="" decoding="async" width="1728" height="970">
         <div class="cta-inner">
           <div>
             <h2 class="display" id="cta-title"><span>Ready To Move</span><span>Your Business Forward?</span></h2>
@@ -4178,7 +4257,7 @@ document.addEventListener('click',function(e){
 
 <div id="road-page" hidden>
   <section class="sea-hero hero-road" aria-labelledby="road-title">
-    <img loading="lazy" class="bg" src="assets/road-hero.jpg" alt="Semi truck driving on a highway against an orange sunset sky" decoding="async" width="2400" height="1526">
+    <img loading="lazy" class="bg" src="assets/road-hero.jpg" alt="Red semi truck driving on a highway at sunset with mountains behind" decoding="async" width="2400" height="1600">
     <div class="section-inner">
       <nav class="sea-crumb reveal" aria-label="Breadcrumb"><a href="#" data-home>Home</a><span class="sep" aria-hidden="true">&rsaquo;</span><a href="#services">Services</a><span class="sep" aria-hidden="true">&rsaquo;</span><b aria-current="page">Road Freight</b></nav>
       <h1 id="road-title" class="reveal" style="--d:.1s"><span class="line line-white">Road<span class="title-rule" aria-hidden="true"></span></span><span class="line line-orange">Freight</span></h1>
@@ -4200,10 +4279,10 @@ document.addEventListener('click',function(e){
         <article class="road-card seq-card"><img loading="lazy" src="assets/road-panel-truck.jpg" alt="Truck crossing a long bridge over a river" decoding="async" width="1600" height="1235">
         <div class="road-card-body"><h3><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h12v10h-12zM14.5 10h4l3 3.5V16h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/><path d="M9 18h6.5M2.5 18h2.5M19.5 18h2"/></svg>FTL (Full Truckload)</h3><p>Dedicated vehicles for large shipments.</p></div>
         <span class="road-card-arrow" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></article>
-        <article class="road-card seq-card"><img loading="lazy" src="assets/road-ltl.jpg" alt="Forklift loading palletised boxes into a truck trailer at a dock" decoding="async" width="1600" height="1067">
+        <article class="road-card seq-card"><img loading="lazy" src="assets/road-ltl.jpg" alt="Bright warehouse aisle with racking and a forklift" decoding="async" width="1080" height="1080">
         <div class="road-card-body"><h3><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5Z"/><path d="m3 12.5 9 4.5 9-4.5M3 17l9 4.5 9-4.5"/></svg>LTL (Less-Than-Truckload)</h3><p>Cost-effective shipping for smaller cargo.</p></div>
         <span class="road-card-arrow" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></article>
-        <article class="road-card seq-card"><img loading="lazy" src="assets/road-border.jpg" alt="Semi trucks queued at a border crossing inspection checkpoint" decoding="async" width="1600" height="893">
+        <article class="road-card seq-card"><img loading="lazy" src="assets/road-border.jpg" alt="Aerial view of a highway interchange with trucks at dusk" decoding="async" width="1400" height="781">
         <div class="road-card-body"><h3><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.6 3.9 9S14.6 18.5 12 21c-2.6-2.5-3.9-5.6-3.9-9S9.4 5.5 12 3Z"/></svg>Cross-Border Transport</h3><p>Seamless delivery across international borders.</p></div>
         <span class="road-card-arrow" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></article>
       </div>
@@ -4287,7 +4366,7 @@ document.addEventListener('click',function(e){
         <ul class="sea-checks"><li class="reveal" style="--d:0.24s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Short &amp; Long-Term Storage</li><li class="reveal" style="--d:0.34s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Inventory Management</li><li class="reveal" style="--d:0.44s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Order Fulfillment &amp; Picking</li><li class="reveal" style="--d:0.54s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Cross-Docking &amp; Distribution</li></ul>
         <a class="btn-solid reveal" style="--d:.64s" href="#wh-process">Explore All Features <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a></div>
       <div class="sea-ocean reveal" id="wh-panel" style="--d:.18s">
-        <img loading="lazy" src="assets/wh-facility.jpg" alt="Large modern logistics warehouse with trucks outside" decoding="async" width="1600" height="1066">
+        <img loading="lazy" src="assets/wh-facility.jpg" alt="Aerial view of warehouse loading docks with trucks and colourful containers" decoding="async" width="1400" height="790">
         <button type="button" class="sea-ocean-play" data-pan aria-label="Play overview"><svg width="26" height="30" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M2 1.5v15l13-7.5z"/></svg></button>
         <p class="sea-ocean-tag">Our<br>Warehousing Facility</p>
         <button type="button" class="sea-360" data-pan aria-label="360 degree view"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M21 3v4h-4"/></svg>360° View</button>
@@ -4492,7 +4571,7 @@ document.addEventListener('click',function(e){
   </div></section>
 
   <section class="sea-cta" aria-label="Need help with your shipment?" style="padding-top:0"><div class="section-inner">
-    <div class="sea-cta-banner reveal"><img loading="lazy" class="bg" src="assets/trk-cta.jpg" alt="Truck driver following GPS navigation on a highway" decoding="async" width="1536" height="1024">
+    <div class="sea-cta-banner reveal"><img loading="lazy" class="bg" src="assets/trk-cta.jpg" alt="Aerial view of colourful trucks parked in rows at a freight terminal" decoding="async" width="1920" height="1278">
       <div class="sea-cta-inner"><div><h2>Need to Ship Your Cargo?</h2><p>Get a quick, competitive quote for your next shipment — our logistics experts are here to assist you 24/7.</p></div>
       <div style="display:flex;gap:1rem;flex-wrap:wrap;flex:none;margin-left:auto">
         <a class="btn-outline" href="#contact" style="min-height:56px">Contact Support</a>
@@ -4543,7 +4622,7 @@ document.addEventListener('click',function(e){
 
 <div id="about-page" hidden>
   <section class="sea-hero hero-about" aria-labelledby="about-page-title">
-    <img loading="lazy" class="bg" src="assets/about-hero-worker.jpg" alt="Logistics worker in a hard hat and safety vest beside shipping containers" decoding="async" width="2400" height="1601">
+    <img loading="lazy" class="bg" src="assets/about-hero-worker.jpg" alt="Container ship and blue gantry cranes at a busy sunny port with workers on the quay" decoding="async" width="1920" height="1440">
     <div class="section-inner">
       <nav class="sea-crumb reveal" aria-label="Breadcrumb"><a href="#" data-home>Home</a><span class="sep" aria-hidden="true">&rsaquo;</span><b aria-current="page">About Us</b></nav>
       <p class="sea-eyebrow ac-eyebrow reveal" style="--d:.06s">About ShipFlow</p>
@@ -4609,9 +4688,9 @@ document.addEventListener('click',function(e){
       <a class="btn-outline reveal" style="--d:.16s" href="#services">Explore All Services <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
     </div>
     <div class="ac-cap-grid" data-seq>
-      <a class="ac-cap-card seq-card" href="#sea-freight"><span class="ph"><img loading="lazy" src="assets/about-cap-sea.jpg" alt="Container ship sailing past port cranes under a vivid orange sunset" decoding="async" width="1600" height="681"></span><span class="ac-cap-body"><h3><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5 5.6 20h12.8L20 16.5M6 16.5v-5h12v5M9 11.5V7h6v4.5M12 7V3.5"/><path d="M2.5 21.5c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0"/></svg>Sea Freight</h3><p>Cost-effective and reliable shipping for all cargo sizes.</p><span class="cap-arrow" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></span></a>
+      <a class="ac-cap-card seq-card" href="#sea-freight"><span class="ph"><img loading="lazy" src="assets/about-cap-sea.jpg" alt="Container ship loaded with colourful containers beside blue port cranes" decoding="async" width="1400" height="735"></span><span class="ac-cap-body"><h3><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5 5.6 20h12.8L20 16.5M6 16.5v-5h12v5M9 11.5V7h6v4.5M12 7V3.5"/><path d="M2.5 21.5c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0"/></svg>Sea Freight</h3><p>Cost-effective and reliable shipping for all cargo sizes.</p><span class="cap-arrow" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></span></a>
       <a class="ac-cap-card seq-card" href="#air-freight"><span class="ph"><img loading="lazy" src="assets/about-cap-air.jpg" alt="White cargo airplane climbing into the sky after takeoff at sunset" decoding="async" width="1600" height="899"></span><span class="ac-cap-body"><h3><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 13.5 3 11l1.5-1.8 6 .8L15 4.2c.7-.9 2.2-1 3-.2.8.8.7 2.2-.2 3L13 11.5l.8 6L12 19Z"/><path d="m10.5 13.5 2.5 2.5"/></svg>Air Freight</h3><p>Fast and secure delivery for time-sensitive cargo.</p><span class="cap-arrow" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></span></a>
-      <a class="ac-cap-card seq-card" href="#road-freight"><span class="ph"><img loading="lazy" src="assets/about-cap-road.jpg" alt="Semi truck driving on a desert highway" decoding="async" width="1200" height="800"></span><span class="ac-cap-body"><h3><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h11v11h-11zM13.5 10h4l3.5 3.5V17h-7.5"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>Road Freight</h3><p>Flexible and efficient land transportation.</p><span class="cap-arrow" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></span></a>
+      <a class="ac-cap-card seq-card" href="#road-freight"><span class="ph"><img loading="lazy" src="assets/about-cap-road.jpg" alt="Trucks driving on a highway through green forest beside a lake" decoding="async" width="1400" height="933"></span><span class="ac-cap-body"><h3><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h11v11h-11zM13.5 10h4l3.5 3.5V17h-7.5"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>Road Freight</h3><p>Flexible and efficient land transportation.</p><span class="cap-arrow" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></span></a>
       <a class="ac-cap-card seq-card" href="#warehousing"><span class="ph"><img loading="lazy" src="assets/about-cap-warehouse.jpg" alt="Modern warehouse exterior with trucks at loading docks" decoding="async" width="1600" height="900"></span><span class="ac-cap-body"><h3><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9.5L12 4l9 5.5V21"/><path d="M7 21v-8h10v8M7 16.5h10M7 19h10"/></svg>Warehousing</h3><p>Secure storage and inventory management.</p><span class="cap-arrow" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></span></a>
     </div>
   </div></section>
@@ -4634,7 +4713,7 @@ document.addEventListener('click',function(e){
   </div></section>
 
   <section class="sea-cta ac-cta" aria-label="Ready to move your business forward?"><div class="section-inner">
-    <div class="sea-cta-banner ac-cta-about reveal"><img loading="lazy" class="bg" src="assets/about-cta-terminal.jpg" alt="" decoding="async" width="1600" height="872">
+    <div class="sea-cta-banner ac-cta-about reveal"><img loading="lazy" class="bg" src="assets/about-cta-terminal.jpg" alt="" decoding="async" width="1920" height="1448">
       <div class="sea-cta-inner"><div><h2>Ready to Move Your Business Forward?</h2><p>Get a quick, competitive quote for your next shipment today.</p></div><a class="btn-solid" href="#" data-panel="quote">Get a Quote <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a></div>
     </div></div></section>
   <footer class="sea-foot"><div class="section-inner"><div class="foot-grid">
@@ -4796,9 +4875,9 @@ document.addEventListener('click',function(e){
           <h2 class="sea-title reveal" id="solutions-list-title" style="--d:.08s"><span>Comprehensive</span><span>Logistics Solutions</span></h2>
           <p class="sea-copy reveal" style="--d:.16s">Integrated, industry-focused solutions that move your business forward — with greater speed, control, and reliability.</p>
           <a class="btn-outline reveal" style="--d:.26s;margin-top:2.2rem" href="#supply-chain">Explore All Solutions <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a></div>
-        <div class="sol-overview-cards" data-seq><a class="sol-card seq-card" href="#supply-chain"><img loading="lazy" src="assets/sol-card-supply.jpg" alt="Row of trucks at the loading docks of a distribution centre" decoding="async" width="1600" height="1200">
+        <div class="sol-overview-cards" data-seq><a class="sol-card seq-card" href="#supply-chain"><img loading="lazy" src="assets/sol-card-supply.jpg" alt="Aerial view of colourful trucks parked in rows at a logistics terminal" decoding="async" width="1400" height="1022">
       <span class="sol-card-body"><span class="sol-card-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5Z"/><path d="m3 12.5 9 4.5 9-4.5M3 17l9 4.5 9-4.5"/></svg></span><span class="sol-card-txt"><b>Supply Chain Solutions</b><span>End-to-end supply chain management for a more efficient, resilient business.</span></span>
-      <span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></span></a><a class="sol-card seq-card" href="#project-cargo"><img loading="lazy" src="assets/sol-project-vessel.jpg" alt="Heavy-lift ship carrying project cargo on deck" decoding="async" width="1408" height="768">
+      <span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></span></a><a class="sol-card seq-card" href="#project-cargo"><img loading="lazy" src="assets/sol-project-vessel.jpg" alt="Crane loading oversized project cargo onto a ship at port" decoding="async" width="1382" height="1382">
       <span class="sol-card-body"><span class="sol-card-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4l14 3M5 8l14-1M19 7v5M15.5 12h7v4h-7zM2.5 21h19"/></svg></span><span class="sol-card-txt"><b>Project Cargo</b><span>Specialized logistics for oversized, heavy, and high-value shipments.</span></span>
       <span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></span></a></div>
       </div>
@@ -4811,7 +4890,7 @@ document.addEventListener('click',function(e){
       <span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></span></a></div>
   </div></section>
   <section class="sea-cta" aria-label="Need a Customized Logistics Solution?"><div class="section-inner">
-      <div class="sea-cta-banner reveal "><img loading="lazy" class="bg" src="assets/sol-cta.jpg" alt="Intermodal terminal with freight train, trucks and shipping containers" decoding="async" width="1600" height="1065">
+      <div class="sea-cta-banner reveal "><img loading="lazy" class="bg" src="assets/sol-cta.jpg" alt="Stacked shipping containers and a blue gantry crane at a container terminal" decoding="async" width="1920" height="1080">
         <div class="sea-cta-inner"><div><h2>Need a Customized Logistics Solution?</h2><p>Talk to our experts and get a solution tailored to your business needs.</p></div>
           <a class="btn-solid" href="#" data-panel="quote" data-mode="Logistics Solutions">Get in Touch <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div></div></div></section>
@@ -4859,7 +4938,7 @@ document.addEventListener('click',function(e){
 
 <div id="supply-chain-page" hidden>
   <section class="sea-hero hero-sol hero-supply" aria-labelledby="supply-title">
-    <img loading="lazy" class="bg" src="assets/sc-hero.jpg" alt="Aerial view of a logistics park with warehouse buildings and roads" decoding="async" width="2400" height="1349">
+    <img loading="lazy" class="bg" src="assets/sc-hero.jpg" alt="Aerial view of a colourful container terminal with red gantry cranes and trucks" decoding="async" width="2400" height="1599">
     <div class="section-inner">
       <nav class="sea-crumb reveal" aria-label="Breadcrumb"><a href="#" data-home>Home</a><span class="sep" aria-hidden="true">&rsaquo;</span><a href="#solutions">Solutions</a><span class="sep" aria-hidden="true">&rsaquo;</span><b aria-current="page">Supply Chain Solutions</b></nav>
       <p class="sea-eyebrow reveal" style="margin-top:1.4rem">Supply Chain Solutions</p>
@@ -4878,7 +4957,7 @@ document.addEventListener('click',function(e){
         <p class="sea-copy reveal" style="--d:.16s">We bring together the people, network, and technology to manage your entire supply chain — efficiently, flexibly, and at global scale.</p>
         <a class="btn-outline reveal" style="--d:.26s;margin-top:2.2rem" href="#supply-capabilities">How It Works <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a></div>
       <div class="sea-ocean reveal " id="supply-panel" style="--d:.18s">
-        <img loading="lazy" src="assets/sc-panel.jpg" alt="Glowing dotted world map with orange route arcs above a container port at night" decoding="async" width="1519" height="1140">
+        <img loading="lazy" src="assets/sc-panel.jpg" alt="Container ship beside red port cranes with a city skyline behind" decoding="async" width="1600" height="1066">
         <button type="button" class="sea-ocean-play" data-pan aria-label="Play overview"><svg width="26" height="30" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M2 1.5v15l13-7.5z"/></svg></button>
         <ul class="sol-side-list"><li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4.5" width="13" height="17" rx="2"/><path d="M9 4.5a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg><span>Plan</span></li><li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5.5L21 9v12"/><path d="M7.5 21v-8h9v8M7.5 17h9M7.5 13.5h9"/></svg><span>Store</span></li><li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h12v10h-12zM14.5 10h4l3 3.5V16h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/><path d="M9 18h6.5M2.5 18h2.5M19.5 18h2"/></svg><span>Move</span></li><li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 16v-5M12 16V8M16 16v-8M20 16V6"/></svg><span>Track</span></li><li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span>Optimize</span></li></ul>
         <button type="button" class="sea-360" data-pan aria-label="360 degree view"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M21 3v4h-4"/></svg>360° View</button>
@@ -4891,7 +4970,7 @@ document.addEventListener('click',function(e){
           <div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 16v-5M12 16V8M16 16v-8M20 16V6"/></svg></span><h3>Supply Chain Planning</h3><p>Demand forecasting, network design &amp; resource planning.</p>
           <span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/sc-warehouse.jpg" alt="Cross-dock warehouse interior with conveyors and loading doors" decoding="async" width="1536" height="1024"></div>
           <div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5.5L21 9v12"/><path d="M7.5 21v-8h9v8M7.5 17h9M7.5 13.5h9"/></svg></span><h3>Warehousing &amp; Fulfilment</h3><p>Secure storage, inventory management and order fulfilment.</p>
-          <span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/sc-transport.jpg" alt="Freight train carrying shipping containers through countryside" decoding="async" width="1080" height="608"></div>
+          <span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/sc-transport.jpg" alt="White truck driving on a curved highway through green countryside" decoding="async" width="1400" height="787"></div>
           <div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h12v10h-12zM14.5 10h4l3 3.5V16h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/><path d="M9 18h6.5M2.5 18h2.5M19.5 18h2"/></svg></span><h3>Transportation Management</h3><p>Multi-modal, reliable and cost-effective cargo movement.</p>
           <span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/sol-port.jpg" alt="Container port gantry cranes and stacked containers at sunset" decoding="async" width="1600" height="1049"></div>
           <div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.4S4.6 15.6 4.6 9.7a7.4 7.4 0 0 1 14.8 0c0 5.9-7.4 11.7-7.4 11.7Z"/><circle cx="12" cy="9.7" r="2.9"/></svg></span><h3>End-to-End Visibility</h3><p>Real-time tracking, status updates and full supply chain control.</p>
@@ -4900,7 +4979,7 @@ document.addEventListener('click',function(e){
           <span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article></div>
   </div></section>
   <section class="sea-cta" aria-label="Optimize Your Supply Chain Today"><div class="section-inner">
-      <div class="sea-cta-banner reveal "><img loading="lazy" class="bg" src="assets/sc-cta.jpg" alt="Convoy of semi trucks driving on a highway through green landscape" decoding="async" width="1600" height="1066">
+      <div class="sea-cta-banner reveal "><img loading="lazy" class="bg" src="assets/sc-cta.jpg" alt="Aerial view of colourful trucks parked at warehouse loading docks" decoding="async" width="1600" height="873">
         <div class="sea-cta-inner"><div><h2>Optimize Your Supply Chain Today</h2><p>Get a tailored supply chain solution that fits your business.</p></div>
           <a class="btn-solid" href="#" data-panel="quote" data-mode="Supply Chain Solutions">Get a Quote <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div></div></div></section>
@@ -4948,7 +5027,7 @@ document.addEventListener('click',function(e){
 
 <div id="project-cargo-page" hidden>
   <section class="sea-hero hero-sol" aria-labelledby="project-title">
-    <img loading="lazy" class="bg" src="assets/sol-project-hero.jpg" alt="Huge industrial transformer on a heavy transport trailer" decoding="async" width="2400" height="1349">
+    <img loading="lazy" class="bg" src="assets/sol-project-hero.jpg" alt="Yellow heavy-lift crane lifting oversized industrial cargo onto a ship at a sunny port" decoding="async" width="2257" height="1270">
     <div class="section-inner">
       <nav class="sea-crumb reveal" aria-label="Breadcrumb"><a href="#" data-home>Home</a><span class="sep" aria-hidden="true">&rsaquo;</span><a href="#solutions">Solutions</a><span class="sep" aria-hidden="true">&rsaquo;</span><b aria-current="page">Project Cargo</b></nav>
       
@@ -4977,19 +5056,19 @@ document.addEventListener('click',function(e){
   <section class="sea-sec" id="project-capabilities" aria-labelledby="project-cap-title" style="padding-top:0"><div class="section-inner">
       <p class="sea-eyebrow reveal">Our Capabilities</p>
       <h2 class="sea-title reveal" id="project-cap-title" style="--d:.08s;position:absolute;left:-9999px">Our Capabilities</h2>
-      <div class="cap-grid cols5" data-seq style="margin-top:2rem"><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/pc-planning.jpg" alt="Heavy-lift cranes raising industrial equipment at a port" decoding="async" width="1600" height="1200"></div><div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4.5" width="13" height="17" rx="2"/><path d="M9 4.5a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span><h3>Project Planning</h3><p>Feasibility, engineering and logistics planning</p><span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/pc-route.jpg" alt="Oversize load with escort vehicles travelling on a highway" decoding="async" width="1600" height="900"></div><div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M8.4 17.4C12 15 9 10.5 12.5 8.4c1.2-.7 2.2-1 3-1.1" stroke-dasharray="3 2.4"/></svg></span><h3>Route Surveys</h3><p>Site assessment, clearance and risk analysis</p><span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/pc-equipment.jpg" alt="Wind turbine blade being transported by truck" decoding="async" width="1600" height="1068"></div><div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4l14 3M5 8l14-1M19 7v5M15.5 12h7v4h-7zM2.5 21h19"/></svg></span><h3>Specialized Equipment</h3><p>Heavy-lift, modular trailers and crane solutions</p><span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/pc-handling.jpg" alt="Heavy-lift crane moving machinery in a shipyard" decoding="async" width="1456" height="816"></div><div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.6v5.2c0 4.6 3 8 7 9.7 4-1.7 7-5.1 7-9.7V5.6Z"/><path d="m9 11.6 2.2 2.2L15.4 9.6"/></svg></span><h3>Secure Handling</h3><p>Expert loading, lashing and cargo protection</p><span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/pc-delivery.jpg" alt="Oversized load convoy with escort vehicles delivering industrial machinery at sunset" decoding="async" width="1600" height="1200"></div><div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h12v10h-12zM14.5 10h4l3 3.5V16h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/><path d="M9 18h6.5M2.5 18h2.5M19.5 18h2"/></svg></span><h3>Delivery Coordination</h3><p>Multi-modal execution and on-site delivery</p><span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article></div>
+      <div class="cap-grid cols5" data-seq style="margin-top:2rem"><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/pc-planning.jpg" alt="Yellow crane lifting a large industrial vessel at a harbour" decoding="async" width="1382" height="1382"></div><div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4.5" width="13" height="17" rx="2"/><path d="M9 4.5a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span><h3>Project Planning</h3><p>Feasibility, engineering and logistics planning</p><span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/pc-route.jpg" alt="Oversize load with escort vehicles travelling on a highway" decoding="async" width="1600" height="900"></div><div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M8.4 17.4C12 15 9 10.5 12.5 8.4c1.2-.7 2.2-1 3-1.1" stroke-dasharray="3 2.4"/></svg></span><h3>Route Surveys</h3><p>Site assessment, clearance and risk analysis</p><span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/pc-equipment.jpg" alt="Wind turbine blade being transported by truck" decoding="async" width="1600" height="1068"></div><div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4l14 3M5 8l14-1M19 7v5M15.5 12h7v4h-7zM2.5 21h19"/></svg></span><h3>Specialized Equipment</h3><p>Heavy-lift, modular trailers and crane solutions</p><span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/pc-handling.jpg" alt="Heavy-lift crane moving machinery in a shipyard" decoding="async" width="1456" height="816"></div><div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.6v5.2c0 4.6 3 8 7 9.7 4-1.7 7-5.1 7-9.7V5.6Z"/><path d="m9 11.6 2.2 2.2L15.4 9.6"/></svg></span><h3>Secure Handling</h3><p>Expert loading, lashing and cargo protection</p><span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/pc-delivery.jpg" alt="Oversized load convoy with escort vehicles delivering industrial machinery at sunset" decoding="async" width="1600" height="1200"></div><div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h12v10h-12zM14.5 10h4l3 3.5V16h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/><path d="M9 18h6.5M2.5 18h2.5M19.5 18h2"/></svg></span><h3>Delivery Coordination</h3><p>Multi-modal execution and on-site delivery</p><span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article></div>
   </div></section>
   <section class="sea-sec" aria-labelledby="project-ind-title" style="padding-top:0"><div class="section-inner sea-ind-grid">
       <div><p class="sea-eyebrow reveal">Industries We Support</p>
         <h2 class="sea-title reveal" id="project-ind-title" style="--d:.08s"><span>Project Cargo</span><span>Across Key Industries</span></h2></div>
       <div class="sea-ind-wrap reveal" style="--d:.14s">
         <button type="button" class="sea-ind-arrow prev" data-ind-prev aria-label="Previous industries"><svg width="20" height="14" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 6H2M7 1 2 6l5 5"/></svg></button>
-        <div class="sea-ind-row" data-seq><article class="sea-ind-card seq-card"><div class="ph"><img loading="lazy" src="assets/sol-wind.jpg" alt="Wind turbines across a green field under a blue sky" decoding="async" width="1600" height="618"></div><h3>Energy &amp; Power</h3></article><article class="sea-ind-card seq-card"><div class="ph"><img loading="lazy" src="assets/pc-oilgas.jpg" alt="Oil pumpjacks working in a field at sunset" decoding="async" width="1536" height="1024"></div><h3>Oil &amp; Gas</h3></article><article class="sea-ind-card seq-card"><div class="ph"><img loading="lazy" src="assets/pc-infra.jpg" alt="Tower cranes building a steel bridge over a river at sunset" decoding="async" width="1599" height="1200"></div><h3>Infrastructure</h3></article><article class="sea-ind-card seq-card"><div class="ph"><img loading="lazy" src="assets/sol-tanks.jpg" alt="Large white industrial storage tanks at a processing plant" decoding="async" width="1576" height="1050"></div><h3>Mining &amp; Minerals</h3></article><article class="sea-ind-card seq-card"><div class="ph"><img loading="lazy" src="assets/pc-industrial.jpg" alt="Industrial workers inspecting large plant pipes" decoding="async" width="1600" height="960"></div><h3>Industrial Plants</h3></article><article class="sea-ind-card seq-card"><div class="ph"><img loading="lazy" src="assets/sol-pipeline.jpg" alt="Workers welding a large steel pipeline in a trench" decoding="async" width="1596" height="1065"></div><h3>EPC Projects</h3></article></div>
+        <div class="sea-ind-row" data-seq><article class="sea-ind-card seq-card"><div class="ph"><img loading="lazy" src="assets/sol-wind.jpg" alt="Wind turbines across a green field under a blue sky" decoding="async" width="1600" height="618"></div><h3>Energy &amp; Power</h3></article><article class="sea-ind-card seq-card"><div class="ph"><img loading="lazy" src="assets/pc-oilgas.jpg" alt="Wind turbine blades loaded on a heavy-lift ship deck at port" decoding="async" width="1400" height="787"></div><h3>Oil &amp; Gas</h3></article><article class="sea-ind-card seq-card"><div class="ph"><img loading="lazy" src="assets/pc-infra.jpg" alt="Tower cranes building a steel bridge over a river at sunset" decoding="async" width="1599" height="1200"></div><h3>Infrastructure</h3></article><article class="sea-ind-card seq-card"><div class="ph"><img loading="lazy" src="assets/sol-tanks.jpg" alt="Large white industrial storage tanks at a processing plant" decoding="async" width="1576" height="1050"></div><h3>Mining &amp; Minerals</h3></article><article class="sea-ind-card seq-card"><div class="ph"><img loading="lazy" src="assets/pc-industrial.jpg" alt="Industrial workers inspecting large plant pipes" decoding="async" width="1600" height="960"></div><h3>Industrial Plants</h3></article><article class="sea-ind-card seq-card"><div class="ph"><img loading="lazy" src="assets/sol-pipeline.jpg" alt="Workers welding a large steel pipeline in a trench" decoding="async" width="1596" height="1065"></div><h3>EPC Projects</h3></article></div>
         <button type="button" class="sea-ind-arrow next" data-ind-next aria-label="Next industries"><svg width="20" height="14" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></button>
       </div>
   </div></section>
   <section class="sea-cta" aria-label="Have a Project Cargo Requirement?"><div class="section-inner">
-      <div class="sea-cta-banner reveal "><img loading="lazy" class="bg" src="assets/pc-cta.jpg" alt="" decoding="async" width="1600" height="760">
+      <div class="sea-cta-banner reveal cta-project"><img loading="lazy" class="bg" src="assets/pc-cta.jpg" alt="" decoding="async" width="1728" height="1296">
         <div class="sea-cta-inner"><div><h2>Have a Project Cargo Requirement?</h2><p>Talk to our specialists for a customized logistics solution.</p></div>
           <a class="btn-solid" href="#" data-panel="quote" data-mode="Project Cargo">Get a Quote <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div></div></div></section>
@@ -5037,7 +5116,7 @@ document.addEventListener('click',function(e){
 
 <div id="cold-chain-page" hidden>
   <section class="sea-hero hero-sol hero-cold" aria-labelledby="cold-title">
-    <img loading="lazy" class="bg" src="assets/sol-cold-hero.jpg" alt="Refrigerated truck being loaded with pallets at a cold storage dock" decoding="async" width="2752" height="1536">
+    <img loading="lazy" class="bg" src="assets/sol-cold-hero.jpg" alt="Red reach stacker lifting a refrigerated container under a blue sky" decoding="async" width="2400" height="1586">
     <div class="section-inner">
       <nav class="sea-crumb reveal" aria-label="Breadcrumb"><a href="#" data-home>Home</a><span class="sep" aria-hidden="true">&rsaquo;</span><a href="#solutions">Solutions</a><span class="sep" aria-hidden="true">&rsaquo;</span><b aria-current="page">Cold Chain</b></nav>
       <p class="sea-eyebrow reveal" style="margin-top:1.4rem">Solutions</p>
@@ -5070,9 +5149,9 @@ document.addEventListener('click',function(e){
       <h2 class="sea-title reveal" id="cold-cap-title" style="position:absolute;left:-9999px">Cold Chain Capabilities</h2>
       <div class="cap-grid cols4" data-seq><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/cc-temp.jpg" alt="Temperature logger monitoring cold-chain boxes" decoding="async" width="1280" height="800"></div>
           <div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0Z"/><path d="M12 9v7"/><circle cx="12" cy="17.5" r="1.6"/></svg></span><h3>Temperature Monitoring</h3><p>Continuous, real-time temperature tracking with instant alerts.</p>
-          <span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/cc-storage.jpg" alt="Pharmaceutical cold room with shelves of medicine boxes" decoding="async" width="1200" height="1500"></div>
+          <span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/cc-storage.jpg" alt="Bright warehouse aisle with tall racking full of stored goods" decoding="async" width="1400" height="933"></div>
           <div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5.5L21 9v12"/><path d="M7.5 21v-8h9v8M7.5 17h9M7.5 13.5h9"/></svg></span><h3>Compliant Storage</h3><p>GDP, HACCP &amp; FDA-aligned temperature-controlled facilities.</p>
-          <span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/cc-visibility.jpg" alt="Cold-storage room with shelves of medicine boxes inside a warehouse" decoding="async" width="1143" height="1429"></div>
+          <span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/cc-visibility.jpg" alt="Forklift handling stacked refrigerated containers at a terminal" decoding="async" width="1215" height="656"></div>
           <div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.4S4.6 15.6 4.6 9.7a7.4 7.4 0 0 1 14.8 0c0 5.9-7.4 11.7-7.4 11.7Z"/><circle cx="12" cy="9.7" r="2.9"/></svg></span><h3>Real-Time Visibility</h3><p>Track your cold chain shipments with live temperature data.</p>
           <span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article><article class="cap-card seq-card"><div class="ph"><img loading="lazy" src="assets/cc-delivery.jpg" alt="Refrigerated truck driving through morning mist at sunrise" decoding="async" width="1600" height="1200"></div>
           <div class="cap-body"><span class="cap-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h12v10h-12zM14.5 10h4l3 3.5V16h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/><path d="M9 18h6.5M2.5 18h2.5M19.5 18h2"/></svg></span><h3>Secure Delivery</h3><p>Specialized refrigerated fleet for safe and on-time delivery.</p>
@@ -5136,7 +5215,7 @@ document.addEventListener('click',function(e){
 
 <div id="ecommerce-page" hidden>
   <section class="sea-hero hero-sol hero-ecom" aria-labelledby="ecom-title">
-    <img loading="lazy" class="bg" src="assets/ec-hero.jpg" alt="Courier loading parcels into a delivery van at night" decoding="async" width="2400" height="1349">
+    <img loading="lazy" class="bg" src="assets/ec-hero.jpg" alt="Parcels on a conveyor being loaded into a white delivery van in daylight" decoding="async" width="1890" height="1062">
     <div class="section-inner">
       <nav class="sea-crumb reveal" aria-label="Breadcrumb"><a href="#" data-home>Home</a><span class="sep" aria-hidden="true">&rsaquo;</span><a href="#solutions">Solutions</a><span class="sep" aria-hidden="true">&rsaquo;</span><b aria-current="page">E-commerce Logistics</b></nav>
       
@@ -5180,7 +5259,7 @@ document.addEventListener('click',function(e){
           <span class="cap-arrow"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></div></article></div>
   </div></section>
   <section class="sea-cta" aria-label="Grow Your E-commerce Business with ShipFlow"><div class="section-inner">
-      <div class="sea-cta-banner reveal "><img loading="lazy" class="bg" src="assets/ec-cta.jpg" alt="" decoding="async" width="1600" height="684">
+      <div class="sea-cta-banner reveal "><img loading="lazy" class="bg" src="assets/ec-cta.jpg" alt="" decoding="async" width="1920" height="1012">
         <div class="sea-cta-inner"><div><h2>Grow Your E-commerce Business with ShipFlow</h2><p>A logistics partner that helps you deliver faster, smarter, and at scale.</p></div>
           <a class="btn-solid" href="#" data-panel="quote" data-mode="E-commerce Logistics">Get a Quote <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div></div></div></section>
@@ -5231,7 +5310,7 @@ document.addEventListener('click',function(e){
   <!-- ===== Screen 1: Get a Freight Quote (landing) ===== -->
   <div class="q-screen q-active" data-qscreen="landing">
     <section class="sea-hero hero-quote" aria-labelledby="quote-title">
-      <img loading="lazy" class="bg" src="assets/quote-hero.jpg" alt="Logistics specialist with a tablet in front of colourful shipping containers" decoding="async" width="3200" height="1800">
+      <img loading="lazy" class="bg" src="assets/quote-hero.jpg" alt="Logistics specialist in an orange safety vest holding a tablet in front of containers" decoding="async" width="2400" height="1125">
       <div class="section-inner">
         <p class="sea-eyebrow reveal">Request a Quote</p>
         <h1 id="quote-title" class="reveal" style="--d:.1s"><span class="line line-white">Get a Freight</span><span class="line line-orange">Quote</span></h1>
@@ -5266,7 +5345,7 @@ document.addEventListener('click',function(e){
 
     <div class="section-inner">
       <section class="q-custom reveal" aria-labelledby="q-custom-title">
-        <img loading="lazy" src="assets/quote-custom.jpg" alt="Container terminal glowing at night beside dark harbour water" decoding="async" width="1600" height="1052">
+        <img loading="lazy" src="assets/quote-custom.jpg" alt="Top-down aerial view of a container terminal with colourful containers and turquoise sea" decoding="async" width="1400" height="892">
         <div class="q-custom-copy">
           <h2 id="q-custom-title">Need a Custom Shipping Solution?</h2>
           <p>Our logistics experts can help you with large, complex or project cargo.</p>
@@ -5820,7 +5899,7 @@ document.addEventListener('click',function(e){
     </div>
   </div></section>
   <section class="sea-cta"><div class="section-inner">
-    <div class="sea-cta-banner reveal"><img loading="lazy" class="bg" src="assets/blog-cta.jpg" alt="Aerial view of trucks on a highway interchange at dusk" decoding="async" width="1600" height="900">
+    <div class="sea-cta-banner reveal"><img loading="lazy" class="bg" src="assets/blog-cta.jpg" alt="Aerial view of trucks on a highway interchange in daylight" decoding="async" width="1814" height="1014">
       <div class="sea-cta-inner"><div>
         <h2>Stay Ahead in Global Logistics</h2>
         <p>Subscribe to our newsletter for the latest industry insights, shipping updates and expert tips.</p>
@@ -5877,7 +5956,7 @@ document.addEventListener('click',function(e){
     </div></div></footer>
 </div><div id="article-page" hidden>
   <section class="sea-hero" aria-labelledby="article-title">
-    <img loading="lazy" class="bg" src="assets/article-hero.jpg" alt="Worker loading cardboard boxes into an open shipping container" decoding="async" width="2048" height="1152">
+    <img loading="lazy" class="bg" src="assets/article-hero.jpg" alt="Aerial view of a container ship loaded with colourful containers on blue ocean" decoding="async" width="2400" height="1350">
     <div class="section-inner">
       <nav class="sea-crumb reveal" aria-label="Breadcrumb"><a href="#" data-home>Home</a><span class="sep" aria-hidden="true">&rsaquo;</span><a href="#blog">Blog &amp; Insights</a><span class="sep" aria-hidden="true">&rsaquo;</span><b aria-current="page">FCL vs LCL Shipping: Which Is Right for Your Business?</b></nav>
       <p class="sea-eyebrow reveal" style="--d:.06s;margin-top:1.8rem">Sea Freight</p>
@@ -5894,7 +5973,7 @@ document.addEventListener('click',function(e){
       <h2 id="art-fcl" class="reveal">What Is FCL Shipping?</h2>
       <p class="reveal">FCL (Full Container Load) means you book an entire container for your cargo. It&rsquo;s ideal when you have a large shipment, need faster transit, or prefer more control over your goods.</p>
       <ul class="np-checks reveal"><li>A dedicated container for your shipment</li><li>Faster and more predictable transit times</li><li>Lower cost per unit for large volumes</li><li>Reduced handling and lower risk of damage</li></ul>
-      <div class="np-ph reveal"><img loading="lazy" class="" src="assets/article-fcl.jpg" alt="Inside a fully loaded shipping container stacked with cardboard boxes" decoding="async" width="1600" height="1318"></div>
+      <div class="np-ph reveal"><img loading="lazy" class="" src="assets/article-fcl.jpg" alt="Top-down aerial view of a container ship with colourful containers on blue sea" decoding="async" width="1400" height="933"></div>
       <h2 id="art-lcl" class="reveal">What Is LCL Shipping?</h2>
       <p class="reveal">LCL (Less than Container Load) allows you to share a container with other shipments. It&rsquo;s a cost-effective option for smaller cargo that doesn&rsquo;t require a full container.</p>
       <ul class="np-checks reveal"><li>Share container space with other shippers</li><li>Pay only for the space you use (per CBM)</li><li>Ideal for small to medium shipments</li><li>Flexible and economical for growing businesses</li></ul>
@@ -5955,7 +6034,7 @@ document.addEventListener('click',function(e){
     </div>
   </div></section>
   <section class="sea-cta"><div class="section-inner">
-    <div class="sea-cta-banner reveal"><img loading="lazy" class="bg" src="assets/article-cta.jpg" alt="Captain navigating a container ship from the bridge" decoding="async" width="1280" height="850">
+    <div class="sea-cta-banner reveal"><img loading="lazy" class="bg" src="assets/article-cta.jpg" alt="Colourful containers stacked on a ship deck at sunset" decoding="async" width="1920" height="1278">
       <div class="sea-cta-inner"><div><h2>Ship Smarter With ShipFlow</h2><p>Compare FCL and LCL on your route and get a tailored sea freight quote today.</p></div><a class="btn-solid" href="#" data-panel="quote" data-mode="Sea Freight">Get a Quote <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a></div>
     </div></div></section>
   <footer class="sea-foot"><div class="section-inner"><div class="foot-grid">
@@ -6239,7 +6318,7 @@ document.addEventListener('click',function(e){
     </div></div></footer>
 </div><div id="privacy-page" hidden>
   <section class="sea-hero np-hero-short" aria-labelledby="privacy-title">
-    <img loading="lazy" class="bg" src="assets/privacy-hero.jpg" alt="Locked blue shipping container doors with a steel latch" decoding="async" width="3200" height="2133">
+    <img loading="lazy" class="bg" src="assets/privacy-hero.jpg" alt="Padlocked blue shipping container doors with stacked containers behind" decoding="async" width="1920" height="1280">
     <div class="section-inner">
       <nav class="sea-crumb reveal" aria-label="Breadcrumb"><a href="#" data-home>Home</a><span class="sep" aria-hidden="true">&rsaquo;</span><b aria-current="page">Privacy Policy</b></nav>
       <p class="sea-eyebrow reveal" style="--d:.06s;margin-top:1.8rem">Legal &amp; Policies</p>
@@ -6340,7 +6419,7 @@ document.addEventListener('click',function(e){
     </div>
   </div></section>
   <section class="sea-cta"><div class="section-inner">
-    <div class="sea-cta-banner reveal"><img loading="lazy" class="bg" src="assets/terms-cta.jpg" alt="Vast modern warehouse with long racking aisles and forklifts" decoding="async" width="1600" height="899">
+    <div class="sea-cta-banner reveal"><img loading="lazy" class="bg" src="assets/terms-cta.jpg" alt="Vast modern warehouse with long racking aisles and forklifts" decoding="async" width="1920" height="1071">
       <div class="sea-cta-inner"><div><h2>Questions About Our Terms?</h2><p>Talk to our team before you book — we will walk you through pricing, liability and timelines.</p></div><a class="btn-solid" href="#contact">Contact Support <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a></div>
     </div></div></section>
   <footer class="sea-foot"><div class="section-inner"><div class="foot-grid">
