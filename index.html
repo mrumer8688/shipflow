@@ -5287,6 +5287,83 @@
   html.js-anim .perf-panel:not(.played) .growth-bar i{width:0}
   html.js-anim .perf-panel.played .growth-bar i{width:var(--fill)}
 
+  /* ===== 2026-12-29 ONE HEADING SCALE (Umer screenshots 00:58) =====
+     Font looked big in some places and small in others: the home hero
+     was capped near 4.15rem while page heroes that share .sea-hero
+     (About, Contact, Sea/Air/Road, Pricing...) inherited a late
+     7.2vw/7.2rem rule, and long-word heroes (Warehousing, Tracking,
+     Supply, Quote) were held near 4.9-5.1rem. Section titles sat at
+     3.3-3.8rem. Now ONE tall scale runs the whole site, sized up
+     toward the About hero he approved:
+       --h-hero    every hero H1 — home slideshow and every page hero
+       --h-section every main section heading
+       --h-col     headings inside a narrow side column (same step
+                   down everywhere, so long words still fit whole)
+       --h-cta     closing banner headings
+     Heading columns are widened to match, so lines wrap as whole
+     words only — nothing is cut — in the condensed face and in the
+     wider fallback. The Saira Condensed Italic / Inter files are
+     self-hosted with relative assets/ paths, so they load the same
+     in preview, at the domain root and under a subpath. */
+  :root{
+    --h-hero:clamp(3.6rem,6.15vw,6.75rem);
+    --h-section:clamp(2.65rem,4.4vw,4.5rem);
+    --h-col:clamp(2.25rem,3.3vw,3.3rem);
+    --h-cta:clamp(2.45rem,3.9vw,3.9rem);
+  }
+
+  /* every hero heading, one size: home slideshow + all page heroes */
+  .hero h1,.sea-hero h1,.hero-long h1,.hero-supply h1,
+  .hero-tracking h1,.hero-quote h1,.hero-wh h1,
+  .hero-about h1,.hero-contact h1{
+    font-family:"Saira Condensed","Inter",sans-serif;font-style:italic;
+    font-weight:700;font-size:var(--h-hero);line-height:.98;letter-spacing:0}
+  .hero-copy{max-width:min(960px,100%)}
+  .sea-hero h1{max-width:min(980px,100%)}
+  .hero h1 .line,.sea-hero h1 .line{white-space:normal;padding-right:.16em}
+
+  /* home hero: bigger heading, tighter rhythm below it, and the hero
+     may grow past one screen instead of clipping the booking bar */
+  .hero-wrap{height:auto;min-height:100svh}
+  .hero{padding-top:5.4rem}
+  .hero .sub{margin-top:.9rem;max-width:560px}
+  .hero .cta-row{margin-top:1.25rem}
+  .hero-stats{margin-top:1.15rem}
+  .hero-book{margin-top:1.2rem}
+
+  /* every main section heading, one proportionate tall size */
+  .display,.sec-title,.sea-title,.ac-title,.ac-title-case,.np-title,
+  #services .svc-copy h2,.smart-copy h2,.ins-head h2,.net-copy h2,
+  .sus-left h2,.perf-head h2,.q-head h1{
+    font-family:"Saira Condensed","Inter",sans-serif;font-style:italic;
+    font-weight:700;font-size:var(--h-section);line-height:1.02}
+  /* narrow side-column headings: one shared step down, words fit whole */
+  .sea-ind-grid .sea-title,.cap-layout .sea-title,.ac-network .ac-title,
+  #performance .perf-panel h3,.hiw-head h3,.step-copy h3{
+    font-size:var(--h-col);line-height:1.04}
+  .cta-inner h2,.sea-cta-inner h2{
+    font-size:var(--h-cta);line-height:1.02;max-width:min(680px,100%)}
+  .ac-cta-contact .sea-cta-inner h2{max-width:min(560px,100%)}
+
+  @media (max-width:860px){
+    :root{
+      --h-hero:clamp(2.85rem,12vw,3.9rem);
+      --h-section:clamp(2.2rem,9.5vw,3.1rem);
+      --h-col:clamp(2rem,8.6vw,2.7rem);
+      --h-cta:clamp(2.05rem,8.8vw,2.8rem);
+    }
+    .hero{padding-top:5.2rem}
+    .hero .sub{margin-top:.75rem}
+    .hero .cta-row{margin-top:1.05rem}
+    .hero-stats{margin-top:1rem}
+    .hero-book{margin-top:1.05rem}
+  }
+  /* short desktop screens: the same scale steps down together so the
+     home booking bar stays on the first screen */
+  @media (max-height:640px) and (min-width:861px){
+    :root{--h-hero:clamp(2.6rem,9svh,3.6rem)}
+  }
+
 </style>
 </head>
 <body>
@@ -8448,7 +8525,7 @@ document.addEventListener('click',function(e){
     <div class="np-culture" style="margin-top:3rem">
       <div class="np-ph reveal" id="careers-culture-img"><img class="" src="assets/careers-culture.jpg" alt="ShipFlow colleagues planning together inside a warehouse office" decoding="async" width="1600" height="895">
         <button type="button" class="play" data-panbtn aria-label="Play Life at ShipFlow overview"><svg width="18" height="20" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M2 1.5v15l13-7.5z"/></svg></button></div>
-      <div class="reveal" style="--d:.1s"><h2 class="np-title" style="margin-top:0;font-size:clamp(1.9rem,2.8vw,2.7rem)">Our Company Culture</h2>
+      <div class="reveal" style="--d:.1s"><h2 class="np-title" style="margin-top:0">Our Company Culture</h2>
         <p class="np-copy">A people-first, performance-driven culture where ideas are valued, teamwork is strong, and every contribution makes a difference.</p>
         <ul class="np-checks"><li>Open and inclusive workplace</li><li>Innovation and continuous improvement</li>
         <li>Respect, trust, and transparency</li><li>A shared passion for global logistics</li></ul></div>
