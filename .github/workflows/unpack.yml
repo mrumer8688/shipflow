@@ -1,0 +1,16 @@
+name: unpack
+on: push
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for z in shipflow-update-*.zip; do unzip -o "$z"; rm "$z"; done
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Sunset website update" || echo "nothing"
+          git push
