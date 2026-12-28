@@ -1,0 +1,28 @@
+name: Unpack ShipFlow update
+
+on:
+  push:
+    paths:
+      - .github/workflows/unpack.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip site files
+        run: |
+          for z in shipflow-update-*.zip; do unzip -o "$z"; done
+          rm shipflow-update-*.zip
+          rm -f assets/montserrat-500.woff2 assets/montserrat-600.woff2 assets/montserrat-700.woff2 assets/oswald.woff2
+      - name: Commit unpacked files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply Sora premium font sitewide"
+          git push
