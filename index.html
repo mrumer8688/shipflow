@@ -6546,6 +6546,51 @@
     .icon-btn.burger{width:38px;height:38px}
   }
 
+  /* ===== PORTAL DONUT LEGEND FIX (2026-12-31, Umer screenshot) =====
+     "Shipments by Mode" legend was crushed beside the donut at every
+     width (42px wide on mobile, 72px on desktop): percentages overlapped
+     the labels and "Warehousing" fell outside the card. Root cause: the
+     blanket hardening rule div[id$="-page"] *{min-width:0} outranked
+     .pt-legend{min-width:190px}, so the flex row never wrapped and the
+     legend shrank to whatever space the donut left. The legend now has
+     a real flex-basis + min-width (ID specificity beats the blanket
+     rule): side-by-side only when the card is genuinely wide enough
+     (tablet / wide desktop), otherwise the donut sits centred on top
+     and every legend row runs the full card width — colour dot, full
+     label and percentage with clear spacing, nothing cut. Same fix
+     audited across Portal + Admin for the same crush pattern: address
+     card titles squeezed by their pills, weather card temp/rows. */
+  #portal-page .pt-donut-wrap,#admin-page .pt-donut-wrap{
+    justify-content:center;row-gap:1.35rem}
+  #portal-page .pt-legend,#admin-page .pt-legend{
+    flex:1 1 208px;min-width:min(208px,100%)}
+  .pt-legend div{gap:.65rem}
+  .pt-legend div>span:not(.sw){white-space:nowrap}
+  .pt-legend b{flex:none;white-space:nowrap;padding-right:.06em}
+  @media (max-width:520px){
+    /* donut a touch smaller on phones so the stacked card breathes */
+    .pt-donut{width:min(60vw,224px);height:min(60vw,224px)}
+    .pt-legend div{padding:.68rem .95rem}
+    .pt-legend span{font-size:.95rem}
+  }
+  /* address cards: title keeps a real basis, pills wrap below it
+     instead of crushing the title to a few pixels */
+  .pt-addr .addr-top{gap:.65rem}
+  .pt-addr h4{flex:1 1 140px}
+  .pt-addr .addr-top .pt-pill{flex:none}
+  /* weather cards: temperature never clipped by the city name,
+     detail rows wrap instead of squeezing their labels */
+  .pt-wx .wx-top{flex-wrap:wrap}
+  .pt-wx .temp{flex:none;padding-right:.08em}
+  .pt-wx .wx-rows div{flex-wrap:wrap;row-gap:.1rem}
+  .pt-wx .wx-rows span{flex:none;white-space:nowrap}
+  .pt-wx .wx-rows b{flex:1 1 110px;text-align:right;overflow-wrap:break-word}
+  /* live strip labels ("DELIVERED TODAY") fit their column on phones */
+  @media (max-width:520px){
+    .pt-live-strip div{padding:.9rem .35rem}
+    .pt-live-strip span{font-size:.66rem;letter-spacing:.05em;line-height:1.4}
+  }
+
 </style>
 </head>
 <body>
